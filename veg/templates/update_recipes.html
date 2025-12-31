@@ -1,0 +1,105 @@
+{% extends "home/base.html" %}
+
+{% block start %}
+<style>
+    .page-title {
+        background: linear-gradient(90deg, #43cea2, #185a9d);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .recipe-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .recipe-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .recipe-img {
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .badge-veg {
+        background: #2ecc71;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+    }
+
+    .form-card {
+        background: linear-gradient(135deg, #fdfbfb, #ebedee);
+        border-radius: 20px;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #11998e, #38ef7d);
+        border: none;
+        color: white;
+    }
+
+    .btn-gradient:hover {
+        background: linear-gradient(90deg, #38ef7d, #11998e);
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- ===== Update Recipe Form ===== -->
+    <div class="row justify-content-center mt-5 mb-5">
+        <div class="col-md-6">
+            <div class="card form-card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="page-title text-center">
+                        <h2 class="fw-bold mb-2">🌿 Update Recipe</h2>
+                            <p class="mb-0">Healthy • Fresh • Delicious</p>
+                    </div>
+                    <hr>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="fw-semibold">Recipe Name</label>
+                            <input type="text" name="name" value="{{recipe.name}}"
+                                   class="form-control rounded-pill" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-semibold">Ingredients</label>
+                            <textarea name="ingredients" value="{{recipe.ingredients}}"
+                                      class="form-control rounded-4"
+                                      rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-semibold">Description</label>
+                            <textarea name="description" value="{{recipe.description}}"
+                                      class="form-control rounded-4"
+                                      rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-semibold">Upload Image</label>
+                            <input type="file" name="images" value="{{recipe.images}}"
+                                   class="form-control rounded-pill" required>
+                        </div>
+
+                         <button class="btn btn-gradient w-100 rounded-pill fw-bold py-2">Update Recipe </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
