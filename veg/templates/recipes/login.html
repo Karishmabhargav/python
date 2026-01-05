@@ -1,0 +1,98 @@
+{% extends "home/base.html" %}
+
+{% block start %}
+<style>
+    .page-title {
+        background: linear-gradient(90deg, #43cea2, #185a9d);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .recipe-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .recipe-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .recipe-img {
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .badge-veg {
+        background: #2ecc71;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+    }
+
+    .form-card {
+        background: linear-gradient(135deg, #fdfbfb, #ebedee);
+        border-radius: 20px;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #11998e, #38ef7d);
+        border: none;
+        color: white;
+    }
+
+    .btn-gradient:hover {
+        background: linear-gradient(90deg, #38ef7d, #11998e);
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- ===== Update Recipe Form ===== -->
+    <div class="row justify-content-center mt-5 mb-5">
+        <div class="col-md-6">
+            <div class="card form-card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="page-title text-center">
+                        <h3 class="fw-bold mb-0">🔐 User Login</h3>
+                        <small>Access your account securely</small>
+                    </div>
+                    <hr>
+                    <form method="post" enctype="multipart/form-data" action="/">
+                        {% csrf_token %}    
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">👤 Username</label>
+                            <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">🔑 Password</label>
+                            <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+
+                        </div>
+                        <button type="submit"
+                                class="btn btn-gradient w-100 rounded-pill fw-bold py-2">
+                            Login
+                        </button>
+                    </form>
+
+                    <!-- Login Link -->
+                    <p class="text-center mt-3 mb-0">
+                        If Not have an account?
+                        <a href="{% url 'register' %}" class="fw-semibold text-decoration-none">
+                            Register here
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

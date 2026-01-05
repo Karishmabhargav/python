@@ -103,7 +103,7 @@
                 <div class="badge-veg">Veg</div>
 
                 <!-- Recipe Image -->
-                <img src="{{ recipe.images.url }}" alt="{{ recipe.name }}"class="recipe-img">
+                <img src="{{ recipe.images.url }}" alt="{{ recipe.id }}"class="recipe-img">
 
                 <!-- Recipe Details -->
                 <div class="card-body">
@@ -120,7 +120,7 @@
                     </div>
 
                     <!-- Back Button -->
-                    <a href="{% url 'veg' %}" class="btn btn-back mt-4">← Back to Recipes</a>
+                    <a href="{% url 'veg_view' %}" class="btn btn-back mt-4">← Back to Recipes</a>
                 </div>
             </div>
         </div>

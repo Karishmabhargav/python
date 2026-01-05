@@ -1,0 +1,125 @@
+{% extends "home/base.html" %}
+{% block start %}
+
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        color: white;
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 35px;
+        text-align: center;
+    }
+
+    .stat-card {
+        border-radius: 18px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .recipe-card {
+        border-radius: 18px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .recipe-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 35px rgba(0,0,0,0.2);
+    }
+
+    .recipe-img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .section-title {
+        font-weight: 700;
+        margin-bottom: 20px;
+        border-left: 5px solid #38ef7d;
+        padding-left: 12px;
+    }
+
+    .btn-add {
+        background: linear-gradient(90deg, #11998e, #38ef7d);
+        border: none;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-weight: 600;
+    }
+
+    .recent-item:hover {
+        background-color: #f8f9fa;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <!-- Header -->
+    <div class="dashboard-header d-flex flex-wrap justify-content-between align-items-center mb-4 p-4">
+        <div>
+            <h1 class="fw-bold mb-1">🌿 Recipe Dashboard</h1>
+            <p class="text-light mb-0">Manage, add, and explore your delicious recipes</p>
+        </div>
+
+        <div class="d-flex gap-2 mt-3 mt-md-0">
+            <a href="{% url 'veg_view' %}" class="btn btn-outline-light px-4">
+                🏠 Home
+            </a>
+            <a href="{% url 'veg_view' %}" class="btn btn-light text-success fw-semibold px-4">
+                ➕ Add Recipe
+            </a>
+        </div>
+
+    </div>
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h6>Total Recipes</h6>
+                    <h2 class="fw-bold">{{ total_recipes }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card bg-success text-white">
+                <div class="card-body text-center">
+                    <h6>Total Users</h6>
+                    <h2 class="fw-bold">{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Recipes -->
+    <h4 class="section-title">⭐ Featured Recipes</h4>
+    <div class="row mb-5">
+        {% for recipe in featured_recipes %}
+        <div class="col-md-3 mb-4">
+            <div class="card recipe-card">
+                {% if recipe.images %}
+                <img src="{{ recipe.images.url }}" class="card-img-top recipe-img" alt="{{ recipe.name }}">
+                {% endif %}
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">{{ recipe.name }}</h6>
+                    <a href="{% url 'veg_detail' recipe.id %}" class="btn btn-outline-success btn-sm mt-2">
+                        View Recipe
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No featured recipes yet.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}
+
